@@ -16,22 +16,35 @@ jobs:
         with:
           global-json-file: "global.json"
           cache: true
-          cache-dependency-path: '**/Directory.Packages.props'
+          cache-dependency-path: "**/Directory.Packages.props"
 
       - name: Restore .NET Tools
         run: dotnet tool restore
 
-      - name: Restore dependencies
-        run: dotnet restore
+      - name: Restore dependencies (without updating packages.lock.json)
+        run: dotnet restore --locked-mode
 
       - name: Check vulnerable packages
         run: dotnet list package --vulnerable --include-transitive
 
       - name: Check format
-        run: dotnet format --verify-no-changes --no-restore --severity info
+        run: dotnet format --no-restore --verify-no-changes --severity info
 
       - name: Build project
-        run: dotnet build -c Release --no-restore
+        run: dotnet build --no-restore -c Release
 
       - name: Test
-        run: dotnet test -c Release --no-build
+        run: |
+          dotnet test --no-build -c Release --coverage \
+            --coverage-output-format cobertura
+
+      - name: Generate coverage report and enforce threshold
+        run: |
+          dotnet reportgenerator \
+            -reports:"TestResults/**/*.cobertura.xml" \
+            -targetdir:"TestResults/CoverageReport" \
+            -reporttypes:"TextSummary;MarkdownSummaryGithub;Html" \
+            minimumCoverageThresholds:lineCoverage=80 \
+            minimumCoverageThresholds:branchCoverage=80
+          cat TestResults/CoverageReport/Summary.txt
+          cat TestResults/CoverageReport/SummaryGithub.md >> $GITHUB_STEP_SUMMARY

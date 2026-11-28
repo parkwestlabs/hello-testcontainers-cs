@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <CodeCoverage>
+    <!-- 自動実装プロパティをスキップ -->
+    <SkipAutoProps>True</SkipAutoProps>
+    <ModulePaths>
+      <Exclude>
+        <!-- テストプロジェクト自体を除外 -->
+        <ModulePath>.*\.Tests\.dll</ModulePath>
+      </Exclude>
+    </ModulePaths>
+    <Functions>
+      <Exclude>
+        <!-- MyApp.Components 名前空間配下をすべて除外 -->
+        <Function>^MyApp\.Components\..*</Function>
+      </Exclude>
+    </Functions>
+    <Sources>
+      <Exclude>
+        <Source>.*[\\/]Program\.cs$</Source>
+      </Exclude>
+    </Sources>
+  </CodeCoverage>
+</Configuration>

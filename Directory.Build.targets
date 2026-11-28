@@ -1,0 +1,20 @@
+<Project>
+
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(UsingMSTestSdk)' == 'true'">
+
+    <!-- CA1707: テストメソッド名にアンダースコアを許容する -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+
+    <!-- テスト失敗時にログファイルだけでなくコンソールへ詳細エラーを直接出力する -->
+    <TestingPlatformShowTestsFailure>true</TestingPlatformShowTestsFailure>
+
+    <!-- coverage-settings でルートの coverage.runsettings を自動指定 -->
+    <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --coverage-settings $(MSBuildThisFileDirectory)coverage.settings.xml</TestingPlatformCommandLineArguments>
+
+  </PropertyGroup>
+
+</Project>
