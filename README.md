@@ -117,6 +117,9 @@ dotnet format whitespace
 ## Update Packages
 
 ```bash
+# check all versions
+dotnet package list --outdated
+# or heck minor only
 dotnet package list --outdated --highest-minor
 
 # update all packages
