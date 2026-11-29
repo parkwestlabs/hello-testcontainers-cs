@@ -79,15 +79,6 @@ dotnet tool install dotnet-reportgenerator-globaltool
 ```
 
 ```bash
-dotnet package list --outdated
-
-dotnet package update
-
-# re-generage packages.lock.json
-dotnet restore --force-evaluate
-```
-
-```bash
 dotnet add src/MyApp package SonarAnalyzer.CSharp
 
 dotnet add src/MyApp package Microsoft.EntityFrameworkCore.Design
@@ -121,4 +112,18 @@ git reset --hard HEAD
 
 # (optional) fix end_of_line based on .editorconfig
 dotnet format whitespace
+```
+
+## Update Packages
+
+```bash
+dotnet package list --outdated --highest-minor
+
+# update all packages
+dotnet package update
+# or specific package
+dotnet package update Microsoft.EntityFrameworkCore.Design@10.0.15
+
+# (optional) re-generage packages.lock.json (in case error)
+dotnet restore --force-evaluate
 ```
