@@ -96,11 +96,29 @@ dotnet add src/MyApp package Npgsql.EntityFrameworkCore.PostgreSQL
 dotnet add tests/MyApp.Tests package Testcontainers.PostgreSql
 ```
 
-```bash
-# fix CHARSET ENDOFLINE FINALNEWLINE
-dotnet format whitespace
+### fix CRLF to LF
 
-# find and convert CRLF to LF
-git ls-files --eol | grep "i/crlf\|w/crlf"
+```bash
+# unset core.autocrlf to use .gitattributes only
+git config --show-origin --get-all core.autocrlf
+
+git config --global --unset core.autocrlf
+git config --local --unset core.autocrlf
+```
+
+```bash
+# find and convert CRLF to LF based on .gitattributes
+git ls-files --eol | grep crlf
+
+# update index to lf
 git add --renormalize .
+git status
+git commit -m "chore: convert crlf to lf"
+
+# update working tree to lf
+git rm --cached -r .
+git reset --hard HEAD
+
+# (optional) fix end_of_line based on .editorconfig
+dotnet format whitespace
 ```
