@@ -18,14 +18,14 @@ dotnet watch run --project src/MyApp
 dotnet test --coverage --coverage-output-format cobertura
 
 dotnet reportgenerator \
-  -reports:"TestResults/**/*.cobertura.xml" \
-  -targetdir:"TestResults/CoverageReport" \
+  -reports:"artifacts/test/**/*.cobertura.xml" \
+  -targetdir:"artifacts/coverage-report" \
   -reporttypes:"TextSummary;MarkdownSummaryGithub;JsonSummary;Html" \
   minimumCoverageThresholds:lineCoverage=80 \
   minimumCoverageThresholds:branchCoverage=80
 
-cat TestResults/CoverageReport/Summary.txt
-open TestResults/CoverageReport/index.html
+cat artifacts/coverage-report/Summary.txt
+open artifacts/coverage-report/index.html
 ```
 
 ## Init Project
@@ -126,4 +126,21 @@ dotnet package update Microsoft.EntityFrameworkCore.Design@10.0.15
 
 # (optional) re-generage packages.lock.json (in case error)
 dotnet restore --force-evaluate
+```
+
+## Update .NET 10 to 11
+
+```bash
+dotnet --list-sdks
+# 10.0.404 [/usr/local/share/dotnet/sdk]
+# 11.0.100 [/usr/local/share/dotnet/sdk]
+```
+
+* update sdk version in `global.json`
+* update `TargetFramework` in `Directory.Build.props`
+
+```bash
+dotnet restore
+dotnet build
+dotnet test
 ```

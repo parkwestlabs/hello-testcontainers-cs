@@ -41,10 +41,10 @@ jobs:
       - name: Generate coverage report and enforce threshold
         run: |
           dotnet reportgenerator \
-            -reports:"TestResults/**/*.cobertura.xml" \
-            -targetdir:"TestResults/CoverageReport" \
+            -reports:"artifacts/test/**/*.cobertura.xml" \
+            -targetdir:"artifacts/coverage-report" \
             -reporttypes:"TextSummary;MarkdownSummaryGithub;Html" \
             minimumCoverageThresholds:lineCoverage=80 \
             minimumCoverageThresholds:branchCoverage=80
-          cat TestResults/CoverageReport/Summary.txt
-          cat TestResults/CoverageReport/SummaryGithub.md >> $GITHUB_STEP_SUMMARY
+          cat artifacts/coverage-report/Summary.txt
+          cat artifacts/coverage-report/SummaryGithub.md >> $GITHUB_STEP_SUMMARY
