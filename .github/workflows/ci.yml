@@ -31,14 +31,14 @@ jobs:
         run: dotnet format --no-restore --verify-no-changes --severity info
 
       - name: Build project
-        run: dotnet build --no-restore -c Release
+        run: dotnet build -c Release --no-restore
 
-      - name: Test
+      - name: Test with Coverage
         run: |
-          dotnet test --no-build -c Release --coverage \
+          dotnet test -c Release --no-build --coverage \
             --coverage-output-format cobertura
 
-      - name: Generate coverage report and enforce threshold
+      - name: Check Coverage Threshold
         run: |
           dotnet reportgenerator \
             -reports:"artifacts/test/**/*.cobertura.xml" \
