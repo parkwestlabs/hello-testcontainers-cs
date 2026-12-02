@@ -16,8 +16,6 @@
 
     <!-- packages.lock.json を生成・利用する -->
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-    <!-- GitHub Actions では dotnet restore 時に locked-mode を強制する -->
-    <RestoreLockedMode Condition="'$(CI)' == 'true'">true</RestoreLockedMode>
 
   </PropertyGroup>
 

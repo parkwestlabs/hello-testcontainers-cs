@@ -1,9 +1,10 @@
-# Testcontainers C# .NET 10 Example
+# Testcontainers C# .NET 11 Example
 
 ## Quick Start
 
 ```bash
 dotnet restore
+dotnet tool restore
 
 ./check.sh
 
@@ -32,7 +33,7 @@ open artifacts/coverage-report/index.html
 
 ```bash
 dotnet --version
-# 10.0.404
+# 11.0.100
 
 dotnet new update
 # All template packages are up-to-date.
@@ -67,7 +68,7 @@ dotnet new packagesprops
 
 # to ensure dotnet version
 dotnet new globaljson \
-  --sdk-version 10.0.404 \
+  --sdk-version 11.0.100 \
   --roll-forward latestPatch \
   --test-runner Microsoft.Testing.Platform
 
@@ -80,7 +81,13 @@ dotnet tool install dotnet-reportgenerator-globaltool
 
 ```bash
 dotnet add src/MyApp package SonarAnalyzer.CSharp
+```
 
+* This adds `<PackageReference>` to `MyApp.csproj`.
+* Analyzer should apply to all projects so move the whole block to `Directory.Build.props`.
+* Keep the version in `Directory.Packages.props` (CPM).
+
+```bash
 dotnet add src/MyApp package Microsoft.EntityFrameworkCore.Design
 dotnet add src/MyApp package Npgsql.EntityFrameworkCore.PostgreSQL
 
@@ -107,6 +114,8 @@ git status
 git commit -m "chore: convert crlf to lf"
 
 # update working tree to lf
+# WARNING: `git reset --hard` discards all uncommitted changes.
+# Commit or stash your work first.
 git rm --cached -r .
 git reset --hard HEAD
 
@@ -114,28 +123,38 @@ git reset --hard HEAD
 dotnet format whitespace
 ```
 
+### remove BOM
+
+- **Why**: `.editorconfig` sets `charset = utf-8` (without BOM).
+- **How**: remove the BOM from the `.razor` files created by templates.
+
+```bash
+# remove BOM (EF BB BF) from .razor files; files without BOM are unchanged
+perl -i -pe 's/\A\xEF\xBB\xBF//' $(git ls-files '*.razor')
+git status
+```
+
 ## Update Packages
 
 ```bash
 # check all versions
 dotnet package list --outdated
-# or heck minor only
+# or check minor only
 dotnet package list --outdated --highest-minor
 
 # update all packages
 dotnet package update
 # or specific package
-dotnet package update Microsoft.EntityFrameworkCore.Design@10.0.15
+dotnet package update Microsoft.EntityFrameworkCore.Design@11.0.0
 
-# (optional) re-generage packages.lock.json (in case error)
+# (optional) re-generate packages.lock.json (in case error)
 dotnet restore --force-evaluate
 ```
 
-## Update .NET 10 to 11
+## Update .NET SDK
 
 ```bash
 dotnet --list-sdks
-# 10.0.404 [/usr/local/share/dotnet/sdk]
 # 11.0.100 [/usr/local/share/dotnet/sdk]
 ```
 
