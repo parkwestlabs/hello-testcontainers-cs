@@ -18,6 +18,8 @@
     <Sources>
       <Exclude>
         <Source>.*[\\/]Program\.cs$</Source>
+        <!-- EF Core が生成するマイグレーションはテスト対象外 -->
+        <Source>.*[\\/]Migrations[\\/].*</Source>
       </Exclude>
     </Sources>
   </CodeCoverage>

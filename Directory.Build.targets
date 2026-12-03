@@ -1,6 +1,7 @@
 <Project>
 
   <PropertyGroup>
+    <!-- XML ドキュメントを書いていないので、不足の警告（CS1591）と、param の説明がない警告（CS1573）を抑止する -->
     <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
   </PropertyGroup>
 

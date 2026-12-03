@@ -12,6 +12,7 @@
 
     <TreatWarningsAsErrors Condition="'$(CI)' == 'true'">true</TreatWarningsAsErrors>
 
+    <!-- XML ドキュメントは書かないが、IDE0005（不要な using）をビルド時に効かせるために必要 -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
     <!-- packages.lock.json を生成・利用する -->

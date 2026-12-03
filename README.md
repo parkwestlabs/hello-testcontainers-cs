@@ -125,14 +125,31 @@ dotnet format whitespace
 
 ### remove BOM
 
-- **Why**: `.editorconfig` sets `charset = utf-8` (without BOM).
-- **How**: remove the BOM from the `.razor` files created by templates.
+- **Why**: `.editorconfig` sets `charset = utf-8` (without BOM). Templates may add a BOM.
+- **How**: remove the BOM from all tracked files. Files without a BOM are unchanged.
 
 ```bash
-# remove BOM (EF BB BF) from .razor files; files without BOM are unchanged
-perl -i -pe 's/\A\xEF\xBB\xBF//' $(git ls-files '*.razor')
+# list tracked files that start with a BOM (EF BB BF)
+for f in $(git ls-files); do head -c3 "$f" | xxd -p | grep -q '^efbbbf' && echo "$f"; done
+
+# remove the BOM from all tracked files
+perl -i -pe 's/\A\xEF\xBB\xBF//' $(git ls-files)
 git status
 ```
+
+## Migrations
+
+EF Core migrations are generated from `MyDbContext` into `src/MyApp/Migrations`.
+
+```bash
+# add a migration after changing the model
+dotnet ef migrations add <Name> --project src/MyApp --output-dir Migrations
+
+# review the SQL before applying it (idempotent: safe to run on any database state)
+dotnet ef migrations script --idempotent --project src/MyApp -o artifacts/sql/<Name>.sql
+```
+
+* `Migrations/` is excluded from code style rules via `.editorconfig` because it is generated.
 
 ## Update Packages
 

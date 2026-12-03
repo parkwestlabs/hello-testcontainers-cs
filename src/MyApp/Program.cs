@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using MyApp.App;
 using MyApp.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,6 +7,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+// Database: ConnectionStrings:Default (user secrets or environment variables)
+var connectionString = builder.Configuration.GetConnectionString("Default");
+builder.Services.AddDbContextFactory<MyDbContext>(options => options.UseNpgsql(connectionString));
+builder.Services.AddScoped<UserService>();
 
 var app = builder.Build();
 

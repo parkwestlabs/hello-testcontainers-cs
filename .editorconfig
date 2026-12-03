@@ -48,3 +48,8 @@ csharp_style_implicit_object_creation_when_type_is_apparent = true:warning
 
 # 配列、List<T>、空コレクションなどの初期化で [] を使う (IDE0028 / IDE0300 / IDE0301 等)
 csharp_style_prefer_collection_expression = true:warning
+
+# EF Core が自動生成するマイグレーションは、コーディング規則の対象外にする
+[**/Migrations/**.cs]
+generated_code = true
+dotnet_diagnostic.S101.severity = none
