@@ -23,8 +23,9 @@ public class UserServiceTests
         _serviceProvider = services.BuildServiceProvider();
         _contextFactory = _serviceProvider.GetRequiredService<IDbContextFactory<MyDbContext>>();
 
+        // Migrations/ のマイグレーションを適用する（モデルから直接作ると、マイグレーションの不備を検出できないため）
         using var context = await _contextFactory.CreateDbContextAsync(TestContext.CancellationToken);
-        _ = await context.Database.EnsureCreatedAsync(TestContext.CancellationToken);
+        await context.Database.MigrateAsync(TestContext.CancellationToken);
     }
 
     [TestCleanup]
