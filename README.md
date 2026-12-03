@@ -3,6 +3,12 @@
 ## Quick Start
 
 ```bash
+# start the local PostgreSQL (compose.yaml, port 5432). stop: docker compose down
+docker compose up -d
+
+# connection string for the app (ConnectionStrings:Default). set it in the same terminal as `dotnet watch`
+export ConnectionStrings__Default="Host=localhost;Port=5432;Database=myapp;Username=postgres;Password=postgres"
+
 dotnet restore
 dotnet tool restore
 

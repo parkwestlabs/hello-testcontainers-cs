@@ -1,0 +1,66 @@
+@page "/users"
+@rendermode InteractiveServer
+@using MyApp.App
+@inject UserService UserService
+
+<PageTitle>Users</PageTitle>
+
+<h1>Users</h1>
+
+<EditForm Model="newUser" OnValidSubmit="AddUserAsync">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label for="user-name" class="form-label">Name</label>
+        <InputText id="user-name" class="form-control" @bind-Value="newUser.Name" />
+        <ValidationMessage For="() => newUser.Name" class="text-danger" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add</button>
+</EditForm>
+
+@if (users is null)
+{
+    <p>Loading...</p>
+}
+else if (users.Count == 0)
+{
+    <p>ユーザーはまだいません。</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in users)
+            {
+                <tr>
+                    <td>@user.Id</td>
+                    <td>@user.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<User>? users;
+    private User newUser = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        users = await UserService.GetUsersAsync();
+    }
+
+    private async Task AddUserAsync()
+    {
+        await UserService.AddUserAsync(newUser.Name);
+        newUser = new();
+        users = await UserService.GetUsersAsync();
+    }
+}

@@ -12,4 +12,12 @@ public class UserService(IDbContextFactory<MyDbContext> contextFactory)
         _ = context.Users.Add(new User { Name = name });
         _ = await context.SaveChangesAsync();
     }
+
+    // テスト対象：ユーザー一覧を ID 順に返す（変更しないので追跡しない）
+    public async Task<List<User>> GetUsersAsync()
+    {
+        using var context = await contextFactory.CreateDbContextAsync();
+
+        return await context.Users.AsNoTracking().OrderBy(u => u.Id).ToListAsync();
+    }
 }

@@ -1,0 +1,17 @@
+# ローカル開発用の PostgreSQL（テストは Testcontainers が別途起動する）
+# 起動: docker compose up -d / 停止: docker compose down
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: myapp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      # ローカルからだけ接続できるように 127.0.0.1 に限定する
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:

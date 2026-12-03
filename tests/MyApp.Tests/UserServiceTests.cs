@@ -74,5 +74,22 @@ public class UserServiceTests
         Assert.AreEqual(20, count);
     }
 
+    [TestMethod]
+    public async Task GetUsersAsync_ShouldReturnUsersInIdOrder()
+    {
+        // Arrange (準備)
+        var userService = new UserService(_contextFactory);
+        await userService.AddUserAsync("Bob");
+        await userService.AddUserAsync("Carol");
+
+        // Act (実行)
+        var users = await userService.GetUsersAsync();
+
+        // Assert (検証)
+        var expectedNames = new[] { "Bob", "Carol" };
+        Assert.AreSequenceEqual(expectedNames, users.Select(u => u.Name).ToList());
+        Assert.IsLessThan(users[1].Id, users[0].Id);
+    }
+
     public TestContext TestContext { get; set; } = null!; // suppress CS8618 for dotnet format
 }
