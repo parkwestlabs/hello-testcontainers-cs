@@ -27,7 +27,7 @@ dotnet test --coverage --coverage-output-format cobertura
 dotnet reportgenerator \
   -reports:"artifacts/test/**/*.cobertura.xml" \
   -targetdir:"artifacts/coverage-report" \
-  -reporttypes:"TextSummary;MarkdownSummaryGithub;JsonSummary;Html" \
+  -reporttypes:"TextSummary;MarkdownSummaryGithub;Html" \
   minimumCoverageThresholds:lineCoverage=80 \
   minimumCoverageThresholds:branchCoverage=80
 
@@ -145,7 +145,9 @@ git status
 
 ## Migrations
 
-EF Core migrations are generated from `MyDbContext` into `src/MyApp/Migrations`.
+* Migrations are generated from `MyDbContext` into `src/MyApp/Migrations`.
+* In Development, the app applies pending migrations at startup. Outside Development, apply the SQL from `migrations script --idempotent` before deploying.
+* `dotnet ef database update` applies migrations directly. Use it only for local or throwaway databases.
 
 ```bash
 # add a migration after changing the model

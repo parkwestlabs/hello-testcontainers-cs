@@ -8,12 +8,21 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-// Database: ConnectionStrings:Default (user secrets or environment variables)
+// Database: ConnectionStrings:Default (environment variable ConnectionStrings__Default)
 var connectionString = builder.Configuration.GetConnectionString("Default");
 builder.Services.AddDbContextFactory<MyDbContext>(options => options.UseNpgsql(connectionString));
 builder.Services.AddScoped<UserService>();
 
 var app = builder.Build();
+
+// Development のみ、起動時に未適用のマイグレーションを適用する（それ以外は適用しない。README の Migrations 参照）
+if (app.Environment.IsDevelopment())
+{
+    await using var scope = app.Services.CreateAsyncScope();
+    var contextFactory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<MyDbContext>>();
+    await using var context = await contextFactory.CreateDbContextAsync();
+    await context.Database.MigrateAsync();
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
