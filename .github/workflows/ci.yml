@@ -23,33 +23,13 @@ jobs:
             **/Directory.Packages.props
             **/packages.lock.json
 
-      - name: Restore .NET Tools
-        run: dotnet tool restore
+      # All checks live in check.sh, so this matches a local run.
+      - name: Check
+        run: ./check.sh
 
-      - name: Restore dependencies (without updating packages.lock.json)
-        run: dotnet restore --locked-mode
-
-      - name: Check vulnerable packages
-        run: dotnet list package --vulnerable --include-transitive
-
-      - name: Check format
-        run: dotnet format --no-restore --verify-no-changes --severity info
-
-      - name: Build project
-        run: dotnet build -c Release --no-restore
-
-      - name: Test with Coverage
+      - name: Publish coverage summary
+        if: always()
         run: |
-          dotnet test -c Release --no-build --coverage \
-            --coverage-output-format cobertura
-
-      - name: Check Coverage Threshold
-        run: |
-          dotnet reportgenerator \
-            -reports:"artifacts/test/**/*.cobertura.xml" \
-            -targetdir:"artifacts/coverage-report" \
-            -reporttypes:"TextSummary;MarkdownSummaryGithub;Html" \
-            minimumCoverageThresholds:lineCoverage=80 \
-            minimumCoverageThresholds:branchCoverage=80
-          cat artifacts/coverage-report/Summary.txt
-          cat artifacts/coverage-report/SummaryGithub.md >> $GITHUB_STEP_SUMMARY
+          if [ -f artifacts/coverage-report/SummaryGithub.md ]; then
+            cat artifacts/coverage-report/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+          fi

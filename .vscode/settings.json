@@ -1,5 +1,4 @@
 {
-    "explorer.excludeGitIgnore": true,
     "csharp.inlayHints.enableInlayHintsForImplicitVariableTypes": true,
     "dotnet.backgroundAnalysis.analyzerDiagnosticsScope": "fullSolution",
     "dotnet.backgroundAnalysis.compilerDiagnosticsScope": "fullSolution",
