@@ -9,17 +9,13 @@
         <ModulePath>.*\.Tests\.dll</ModulePath>
       </Exclude>
     </ModulePaths>
-    <Functions>
-      <Exclude>
-        <!-- MyApp.Components 名前空間配下をすべて除外 -->
-        <Function>^MyApp\.Components\..*</Function>
-      </Exclude>
-    </Functions>
     <Sources>
       <Exclude>
         <Source>.*[\\/]Program\.cs$</Source>
         <!-- EF Core が生成するマイグレーションはテスト対象外 -->
         <Source>.*[\\/]Migrations[\\/].*</Source>
+        <!-- テンプレート由来の Components はテスト対象外。Pages/Users.razor だけは対象に含める -->
+        <Source>.*[\\/]Components[\\/](?!Pages[\\/]Users\.razor$).*</Source>
       </Exclude>
     </Sources>
   </CodeCoverage>

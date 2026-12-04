@@ -1,6 +1,7 @@
 <Project Sdk="MSTest.Sdk">
 
   <ItemGroup>
+    <PackageReference Include="bunit" />
     <PackageReference Include="Testcontainers.PostgreSql" />
   </ItemGroup>
 
