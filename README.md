@@ -35,6 +35,9 @@ cat artifacts/coverage-report/Summary.txt
 open artifacts/coverage-report/index.html
 ```
 
+* Measured: all app code except `Program.cs` and `Migrations/`.
+* Template pages (Counter, Weather, etc.) are excluded in `coverage.settings.xml`.
+
 ## Init Project
 
 ```bash
@@ -98,6 +101,7 @@ dotnet add src/MyApp package Microsoft.EntityFrameworkCore.Design
 dotnet add src/MyApp package Npgsql.EntityFrameworkCore.PostgreSQL
 
 dotnet add tests/MyApp.Tests package Testcontainers.PostgreSql
+dotnet add tests/MyApp.Tests package bunit
 ```
 
 ### fix CRLF to LF
@@ -142,6 +146,13 @@ for f in $(git ls-files); do head -c3 "$f" | xxd -p | grep -q '^efbbbf' && echo 
 perl -i -pe 's/\A\xEF\xBB\xBF//' $(git ls-files)
 git status
 ```
+
+## Error handling
+
+* `AppErrorBoundary` (in `MainLayout`) wraps every page. An error on a page shows a message instead of breaking the whole screen, and the navigation menu stays visible.
+* A `DbException` (for example, the database is down) shows a database-specific message. Other errors show a generic message.
+* The details of every error are written to the server log by Blazor's `ErrorBoundary`. The message shown to users does not include them.
+* The error state is cleared when the user navigates to another page.
 
 ## Migrations
 
