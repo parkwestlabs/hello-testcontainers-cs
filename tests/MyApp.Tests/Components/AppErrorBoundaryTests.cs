@@ -6,7 +6,7 @@ using MyApp.App;
 using MyApp.Components.Layout;
 using MyApp.Components.Pages;
 
-namespace MyApp.Tests;
+namespace MyApp.Tests.Components;
 
 [TestClass]
 public class AppErrorBoundaryTests : BunitContext

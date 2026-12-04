@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using MyApp.App;
 
-namespace MyApp.Tests;
+namespace MyApp.Tests.Integration;
 
 [TestClass]
 public class UserServiceTests

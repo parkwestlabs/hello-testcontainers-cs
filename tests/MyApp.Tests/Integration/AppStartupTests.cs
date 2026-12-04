@@ -2,7 +2,7 @@ using System.Net;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 
-namespace MyApp.Tests;
+namespace MyApp.Tests.Integration;
 
 // アプリ全体を Program.cs から起動し、DI、起動時のマイグレーション、主要ページの応答を確認する
 [TestClass]

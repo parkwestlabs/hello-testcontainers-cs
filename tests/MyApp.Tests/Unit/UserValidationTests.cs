@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using MyApp.App;
 
-namespace MyApp.Tests;
+namespace MyApp.Tests.Unit;
 
 [TestClass]
 public class UserValidationTests

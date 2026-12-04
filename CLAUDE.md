@@ -18,7 +18,13 @@ Guidance for AI coding agents working in this repository. See `README.md` for se
 
 ## Tests
 
-- Each test gets its own database through `TestSetup.CreateDatabaseAsync`, and `MigrateAsync` applies the real migrations.
+- Database:
+  - Tests that need a database get their own through `TestSetup.CreateDatabaseAsync`.
+  - Tests that use DbContext directly call `MigrateAsync` to apply the real migrations. `AppStartupTests` applies them through app startup instead.
+- Folders (new tests go in the matching folder):
+  - `Unit/`: no DB, no UI
+  - `Components/`: bUnit
+  - `Integration/`: DB or the whole app
 - In files that import `Bunit`, `TestContext` is ambiguous. Use `Microsoft.VisualStudio.TestTools.UnitTesting.TestContext` there.
 - `TestContext` properties need `= null!` with the comment, or `dotnet format` reports CS8618.
 

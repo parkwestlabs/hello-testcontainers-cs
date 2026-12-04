@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using MyApp.App;
 using MyApp.Components.Pages;
 
-namespace MyApp.Tests;
+namespace MyApp.Tests.Components;
 
 [TestClass]
 public class UsersPageTests : BunitContext
