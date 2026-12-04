@@ -14,8 +14,10 @@
         <Source>.*[\\/]Program\.cs$</Source>
         <!-- EF Core が生成するマイグレーションはテスト対象外 -->
         <Source>.*[\\/]Migrations[\\/].*</Source>
-        <!-- テンプレート由来の Components はテスト対象外。Pages/Users.razor だけは対象に含める -->
-        <Source>.*[\\/]Components[\\/](?!Pages[\\/]Users\.razor$).*</Source>
+        <!-- テンプレート由来の Razor コンポーネント（テスト対象外）。新しいコンポーネントは既定で計測に含める -->
+        <Source>.*[\\/]Components[\\/](App|Routes)\.razor$</Source>
+        <Source>.*[\\/]Components[\\/]Layout[\\/](MainLayout|NavMenu|ReconnectModal)\.razor$</Source>
+        <Source>.*[\\/]Components[\\/]Pages[\\/](Counter|Weather|Home|Error|NotFound)\.razor$</Source>
       </Exclude>
     </Sources>
   </CodeCoverage>

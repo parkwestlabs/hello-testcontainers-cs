@@ -1,0 +1,29 @@
+@using System.Data.Common
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<ErrorBoundary @ref="errorBoundary">
+    <ChildContent>@ChildContent</ChildContent>
+    <ErrorContent Context="ex">
+        <div class="alert alert-danger" role="alert">
+            @(ex is DbException ? "データベースに接続できません。" : "問題が発生しました。")しばらくしてから再度お試しください。
+        </div>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code {
+    private ErrorBoundary? errorBoundary;
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    protected override void OnInitialized()
+    {
+        // ページを移動したら、エラー表示をリセットして描き直す
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => errorBoundary?.Recover();
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+}
