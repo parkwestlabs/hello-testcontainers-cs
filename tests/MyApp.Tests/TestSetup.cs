@@ -10,10 +10,9 @@ public static class TestSetup
     private static PostgreSqlContainer PostgresContainer { get; set; } = null!;
 
     // テストごとに専用のデータベースを作成し、接続文字列を返す
-    // 並列実行されるテスト同士がデータを削除・再作成して干渉しないようにするため
+    // テストごとに DB を分けるので、並列実行されても互いのデータに干渉しない
     public static async Task<string> CreateDatabaseAsync(CancellationToken cancellationToken)
     {
-        // 接続先は既定の "test_db"（AssemblyInitializeAsync で作成）。CREATE DATABASE の実行にだけ使う
         var builder = new NpgsqlConnectionStringBuilder(PostgresContainer.GetConnectionString());
         var databaseName = $"test_{Guid.NewGuid():N}";
 
