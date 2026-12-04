@@ -1,7 +1,7 @@
 {
   "permissions": {
     "allow": [
-      "Bash(./check.sh)",
+      "Bash(./scripts/check.sh)",
       "Bash(dotnet build *)",
       "Bash(dotnet format *)",
       "Bash(dotnet test *)",

@@ -6,16 +6,17 @@
 # start the local PostgreSQL (compose.yaml, port 5432). stop: docker compose down
 docker compose up -d
 
-# connection string for the app (ConnectionStrings:Default). set it in the same terminal as `dotnet watch`
+# connection string for the app (ConnectionStrings:Default)
 export ConnectionStrings__Default="Host=localhost;Port=5432;Database=myapp;Username=postgres;Password=postgres"
 
 dotnet restore
 dotnet tool restore
 
-./check.sh
+./scripts/check.sh
 
 dotnet test
 
+# run the app with hot reload while editing (http://localhost:5137)
 dotnet watch run --project src/MyApp
 ```
 
@@ -35,8 +36,7 @@ cat artifacts/coverage-report/Summary.txt
 open artifacts/coverage-report/index.html
 ```
 
-* Measured: all app code except `Program.cs` and `Migrations/`.
-* Template pages (Counter, Weather, etc.) are excluded in `coverage.settings.xml`.
+* Measured: app code, except `Migrations/` (generated) and template components (listed in `coverage.settings.xml`).
 
 ## Init Project
 

@@ -23,9 +23,9 @@ jobs:
             **/Directory.Packages.props
             **/packages.lock.json
 
-      # All checks live in check.sh, so this matches a local run.
+      # All checks live in scripts/check.sh, so this matches a local run.
       - name: Check
-        run: ./check.sh
+        run: ./scripts/check.sh
 
       - name: Publish coverage summary
         if: always()

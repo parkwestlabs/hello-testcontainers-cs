@@ -1,9 +1,11 @@
 #!/bin/bash
-# Mirrors .github/workflows/ci.yml so a local pass means CI passes.
-# Keep the commands here in sync with the CI workflow.
+# CI runs this script, so a local pass means CI passes.
 set -euo pipefail
 
-# Warnings are errors unless CI is explicitly set to something else (CI=false ./check.sh).
+# Run from the repository root wherever this is invoked from (paths below are relative to it).
+cd "$(dirname "$0")/.."
+
+# Warnings are errors unless CI is explicitly set to something else (CI=false scripts/check.sh).
 export CI="${CI:-true}"
 
 # "::group::" / "::endgroup::" fold each section in GitHub Actions logs (plain text locally)
