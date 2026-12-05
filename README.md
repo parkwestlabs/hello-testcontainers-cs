@@ -9,32 +9,15 @@ docker compose up -d
 # connection string for the app (ConnectionStrings:Default)
 export ConnectionStrings__Default="Host=localhost;Port=5432;Database=myapp;Username=postgres;Password=postgres"
 
-dotnet restore
-dotnet tool restore
-
+# format, build, tests, and coverage gate (80% line and branch)
 ./scripts/check.sh
+
+# open the HTML coverage report (macOS)
+open artifacts/coverage-report/index.html
 
 # run the app with hot reload while editing (http://localhost:5137)
 dotnet watch run --project src/MyApp
 ```
-
-* test with coverage
-
-```bash
-dotnet test --coverage --coverage-output-format cobertura
-
-dotnet reportgenerator \
-  -reports:"artifacts/test/**/*.cobertura.xml" \
-  -targetdir:"artifacts/coverage-report" \
-  -reporttypes:"TextSummary;MarkdownSummaryGithub;Html" \
-  minimumCoverageThresholds:lineCoverage=80 \
-  minimumCoverageThresholds:branchCoverage=80
-
-cat artifacts/coverage-report/Summary.txt
-open artifacts/coverage-report/index.html
-```
-
-* Measured: app code, except `Migrations/` (generated) and template components (listed in `coverage.settings.xml`).
 
 ## Init Project
 
@@ -166,7 +149,7 @@ dotnet ef migrations add <Name> --project src/MyApp --output-dir Migrations
 dotnet ef migrations script --idempotent --project src/MyApp -o artifacts/sql/<Name>.sql
 ```
 
-* `Migrations/` is excluded from code style rules via `.editorconfig` because it is generated.
+* `.editorconfig` marks `Migrations/` as generated code, because EF Core writes it.
 
 ## Update Packages
 
