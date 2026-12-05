@@ -23,7 +23,6 @@ jobs:
             **/Directory.Packages.props
             **/packages.lock.json
 
-      # All checks live in scripts/check.sh, so this matches a local run.
       - name: Check
         run: ./scripts/check.sh
 

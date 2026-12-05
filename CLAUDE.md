@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for AI coding agents working in this repository. See `README.md` for setup.
+Guidance for AI coding agents working in this repository. See `README.md` for setup, and `docs/design-decisions.md` for the reasons behind some of the choices here.
 
 ## Verify before reporting done
 

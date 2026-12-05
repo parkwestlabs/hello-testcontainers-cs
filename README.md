@@ -14,8 +14,6 @@ dotnet tool restore
 
 ./scripts/check.sh
 
-dotnet test
-
 # run the app with hot reload while editing (http://localhost:5137)
 dotnet watch run --project src/MyApp
 ```
