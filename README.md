@@ -19,114 +19,9 @@ open artifacts/coverage-report/index.html
 dotnet watch run --project src/MyApp
 ```
 
-## Init Project
+## New projects
 
-```bash
-dotnet --version
-# 11.0.100
-
-dotnet new update
-# All template packages are up-to-date.
-
-mkdir src tests
-
-dotnet new blazor -o src/MyApp --interactivity Server
-
-# test framework: MSTest
-# test runner: MTP (Microsoft.Testing.Platform)
-# coverage tool: Microsoft.CodeCoverage
-dotnet new mstest -o tests/MyApp.Tests --sdk \
-  --test-runner Microsoft.Testing.Platform \
-  --coverage-tool Microsoft.CodeCoverage
-
-dotnet add tests/MyApp.Tests reference src/MyApp
-
-dotnet new sln -n MyApp
-dotnet sln MyApp.slnx add src/MyApp
-dotnet sln MyApp.slnx add tests/MyApp.Tests
-```
-
-```bash
-# create UseArtifactsOutput true in Directory.Build.props
-dotnet new buildprops --use-artifacts
-
-# create Directory.Build.targets
-dotnet new buildtargets
-
-# enable CPM (Central Package Management) in Directory.Packages.props
-dotnet new packagesprops
-
-# to ensure dotnet version
-dotnet new globaljson \
-  --sdk-version 11.0.100 \
-  --roll-forward latestPatch \
-  --test-runner Microsoft.Testing.Platform
-
-# create coverage settings
-touch coverage.settings.xml
-
-dotnet new tool-manifest
-dotnet tool install dotnet-reportgenerator-globaltool
-```
-
-```bash
-dotnet add src/MyApp package SonarAnalyzer.CSharp
-```
-
-* This adds `<PackageReference>` to `MyApp.csproj`.
-* Analyzer should apply to all projects so move the whole block to `Directory.Build.props`.
-* Keep the version in `Directory.Packages.props` (CPM).
-
-```bash
-dotnet add src/MyApp package Microsoft.EntityFrameworkCore.Design
-dotnet add src/MyApp package Npgsql.EntityFrameworkCore.PostgreSQL
-
-dotnet add tests/MyApp.Tests package Testcontainers.PostgreSql
-dotnet add tests/MyApp.Tests package bunit
-```
-
-### fix CRLF to LF
-
-```bash
-# unset core.autocrlf to use .gitattributes only
-git config --show-origin --get-all core.autocrlf
-
-git config --global --unset core.autocrlf
-git config --local --unset core.autocrlf
-```
-
-```bash
-# find and convert CRLF to LF based on .gitattributes
-git ls-files --eol | grep crlf
-
-# update index to lf
-git add --renormalize .
-git status
-git commit -m "chore: convert crlf to lf"
-
-# update working tree to lf
-# WARNING: `git reset --hard` discards all uncommitted changes.
-# Commit or stash your work first.
-git rm --cached -r .
-git reset --hard HEAD
-
-# (optional) fix end_of_line based on .editorconfig
-dotnet format whitespace
-```
-
-### remove BOM
-
-- **Why**: `.editorconfig` sets `charset = utf-8` (without BOM). Templates may add a BOM.
-- **How**: remove the BOM from all tracked files. Files without a BOM are unchanged.
-
-```bash
-# list tracked files that start with a BOM (EF BB BF)
-for f in $(git ls-files); do head -c3 "$f" | xxd -p | grep -q '^efbbbf' && echo "$f"; done
-
-# remove the BOM from all tracked files
-perl -i -pe 's/\A\xEF\xBB\xBF//' $(git ls-files)
-git status
-```
+To set up a new project with the same conventions, see [docs/dotnet-new-project.md](docs/dotnet-new-project.md).
 
 ## Error handling
 
@@ -179,7 +74,5 @@ dotnet --list-sdks
 * update `TargetFramework` in `Directory.Build.props`
 
 ```bash
-dotnet restore
-dotnet build
-dotnet test
+./scripts/check.sh
 ```
