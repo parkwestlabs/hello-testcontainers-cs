@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using MyApp.App;
+using MyApp.Data;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
@@ -15,7 +15,7 @@ partial class MyDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261202150707_InitialCreate";
+    public override string LastMigrationId => "20261207120027_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -26,7 +26,7 @@ partial class MyDbContextModelSnapshot : ModelSnapshot
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-        modelBuilder.Entity("MyApp.App.User", b =>
+        modelBuilder.Entity("MyApp.Models.User", b =>
             {
                 var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()

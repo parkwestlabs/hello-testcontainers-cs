@@ -6,7 +6,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace MyApp.Migrations;
 
 /// <inheritdoc />
-public partial class _20261202150707_InitialCreate : Migration
+public partial class _20261207120027_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

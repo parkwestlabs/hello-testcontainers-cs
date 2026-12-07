@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using MyApp.App;
+using MyApp.Data;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
@@ -11,8 +11,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace MyApp.Migrations;
 
 [DbContext(typeof(MyDbContext))]
-[Migration("20261202150707_InitialCreate")]
-partial class _20261202150707_InitialCreate
+[Migration("20261207120027_InitialCreate")]
+partial class _20261207120027_InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,7 +24,7 @@ partial class _20261202150707_InitialCreate
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-        modelBuilder.Entity("MyApp.App.User", b =>
+        modelBuilder.Entity("MyApp.Models.User", b =>
             {
                 var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()

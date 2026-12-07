@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace MyApp.App;
+namespace MyApp.Models;
 
 public class User
 {

@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using MyApp.App;
+using MyApp.Models;
 
 namespace MyApp.Tests.Unit;
 

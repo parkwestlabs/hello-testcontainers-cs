@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using MyApp.App;
 using MyApp.Components;
+using MyApp.Data;
+using MyApp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

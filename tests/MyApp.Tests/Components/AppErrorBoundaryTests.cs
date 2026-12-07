@@ -2,9 +2,10 @@ using Bunit;
 using Microsoft.AspNetCore.Components;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using MyApp.App;
 using MyApp.Components.Layout;
 using MyApp.Components.Pages;
+using MyApp.Data;
+using MyApp.Services;
 
 namespace MyApp.Tests.Components;
 

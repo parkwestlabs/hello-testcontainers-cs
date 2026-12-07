@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using MyApp.Models;
 
-namespace MyApp.App;
+namespace MyApp.Data;
 
 public class MyDbContext(DbContextOptions<MyDbContext> options) : DbContext(options)
 {

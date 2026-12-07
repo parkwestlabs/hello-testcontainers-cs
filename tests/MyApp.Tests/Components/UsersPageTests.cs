@@ -1,8 +1,9 @@
 using Bunit;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using MyApp.App;
 using MyApp.Components.Pages;
+using MyApp.Data;
+using MyApp.Services;
 
 namespace MyApp.Tests.Components;
 

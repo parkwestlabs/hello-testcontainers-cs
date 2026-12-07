@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using MyApp.App;
+using MyApp.Data;
+using MyApp.Services;
 
 namespace MyApp.Tests.Integration;
 
