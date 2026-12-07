@@ -30,6 +30,8 @@ echo "::endgroup::"
 
 # needs Docker for Testcontainers
 echo "::group::test with coverage"
+# remove coverage from earlier runs, so the gate only reads this run
+rm -rf artifacts/test
 dotnet test -c Release --no-build --coverage --coverage-output-format cobertura
 echo "::endgroup::"
 
