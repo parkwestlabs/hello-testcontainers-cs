@@ -103,6 +103,14 @@ dotnet add tests/MyApp.Tests package Testcontainers.PostgreSql
 dotnet add tests/MyApp.Tests package bunit
 ```
 
+## Lock file
+
+Set `<RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>` in `Directory.Build.props`, then run `dotnet restore`.
+
+- The first restore creates `packages.lock.json` in each project. Commit it with the code, so it is included in the first commit.
+- CI runs `dotnet restore --locked-mode`, which fails when the lock file does not match the package versions.
+- To change versions, use `dotnet package update`. It updates the lock file together with `Directory.Packages.props`.
+
 ## Before the first commit: line endings and BOM
 
 Do these before the first commit, so the first commit contains only the cleaned files.
