@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace MyApp.Tests.Integration;
 
-// アプリ全体を Program.cs から起動し、DI、起動時のマイグレーション、主要ページの応答を確認する
+// アプリ全体を Program.cs から環境ごとに起動し、DI、主要ページの応答を確認する（起動時のマイグレーションは Development のみ）
 [TestClass]
 public class AppStartupTests
 {
@@ -29,6 +29,20 @@ public class AppStartupTests
         Assert.AreEqual(HttpStatusCode.OK, users.StatusCode);
         var html = await users.Content.ReadAsStringAsync(TestContext.CancellationToken);
         Assert.Contains("ユーザーはまだいません", html);
+    }
+
+    [TestMethod]
+    public async Task App_StartsInProduction_AndServesHomePage()
+    {
+        // Production では例外ハンドラや HSTS の設定が入る（Development では動かない部分）
+        await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+        {
+            _ = builder.UseEnvironment("Production");
+        });
+        using var client = factory.CreateClient();
+
+        using var home = await client.GetAsync("/", TestContext.CancellationToken);
+        Assert.AreEqual(HttpStatusCode.OK, home.StatusCode);
     }
 
     // suppress CS8618 for dotnet format
